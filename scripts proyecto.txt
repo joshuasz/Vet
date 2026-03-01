@@ -1,0 +1,68 @@
+CREATE TABLE Usuarios (
+    id INT PRIMARY KEY,
+    nombre VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    contrasena char(60) NOT NULL,
+    tipo_usuario VARCHAR(50) NOT NULL
+);
+
+
+ALTER TABLE Usuarios MODIFY COLUMN id INT AUTO_INCREMENT;
+
+INSERT INTO Usuarios (id, nombre, email, contrasena, tipo_usuario)
+VALUES (1, 'Administrador', 'admin@gmail.com', 'Admin1234', 'admin');
+
+CREATE TABLE products (
+    id INT(11) NOT NULL AUTO_INCREMENT,
+    name VARCHAR(255) NOT NULL,
+    price VARCHAR(255) NOT NULL,
+    product_detail VARCHAR(900) NOT NULL,
+    image VARCHAR(225) NOT NULL,
+    PRIMARY KEY (id)
+);
+
+ALTER TABLE products
+ADD tipoProducto VARCHAR(255) NOT NULL AFTER product_detail;
+
+CREATE TABLE ordenes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NOT NULL,
+    nombre VARCHAR(100) NOT NULL,
+    numero VARCHAR(20) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    metodo VARCHAR(50) NOT NULL,
+    direccion TEXT NOT NULL,
+    totalProductos VARCHAR(255) NOT NULL,
+    totalPrecio VARCHAR(255) NOT NULL,
+    fecha_pedido VARCHAR(255) NOT NULL,
+    estadoPago VARCHAR(255) NOT NULL
+);
+
+
+
+
+CREATE TABLE wishlist (
+    id INT(255) PRIMARY KEY,
+    user_id INT(255),
+    pid INT(255),
+    name VARCHAR(255),
+    price VARCHAR(255),
+    image VARCHAR(255)
+);
+
+CREATE TABLE cart (
+    id INT(255) PRIMARY KEY,
+    user_id INT(255),
+    name VARCHAR(255),
+    price VARCHAR(255),
+    image VARCHAR(255),
+    pid INT(255)
+);
+
+ALTER TABLE cart
+ADD quantity VARCHAR(255);
+
+ALTER TABLE cart MODIFY COLUMN id INT AUTO_INCREMENT;
+
+
+se supone que van todos los scripts
